@@ -41,12 +41,14 @@ If a worker's results often need more than about 5 fixes, change the worker or t
 - Duplicate scans (jscpd), unused-dependency scans (cargo-machete) and pedantic lints: once per milestone, as a cleanup task.
 - No commit hooks that run tests or reviews.
 
-## Review by consequence (the orchestrator decides)
+## Review of each task (the orchestrator)
 
-Ask: can this change reach a call that deletes, moves, overwrites or writes user data? A one-line UI change that sends Delete to the wrong pane counts. File names and line counts do not decide it.
+Every code addition or change, in every project (Steve, 2026-12-09). Put this section in every plan task.
 
-- Cannot reach user data: no model review. The writer reads its own diff. The orchestrator reads `git diff --stat` and looks at anything it did not expect.
-- Can reach user data: one reviewer of another model family (Codex high if available, else Sonnet high), on the diff. It traces the path from the user action to the data call, unchanged code included. It reports only bugs, data loss, crashes, hangs and clear duplication that a user can hit in real use. Theoretical edge cases are not findings. The same reviewer checks the fix of each data-loss finding before it closes.
-- No second reviewer, no cross-check, no review files or stamps. Measure timing only when a hot path changes.
+- When a task is complete, review its diff for code errors, simplicity, redundancy and logic. Reviewer: Codex GPT 6.2 high (`codex exec -m gpt-6.2-astra -c model_reasoning_effort=high -s read-only`) if the 5-hour limit allows (`usage\usage.ps1`), and/or Neon 4 high (`gemini-4-neon-high`).
+- The reviewer reads the diff and the code it calls. If the change can reach a call that deletes, moves, overwrites or writes user data, it traces the path from the user action to that call, unchanged code included. Theoretical edge cases are not findings.
+- Fix every finding. The same reviewer checks the fixes. Then start the next task without asking Steve.
+- Ask Steve only when it is absolutely necessary: a decision only he can make, or an approval no standing rule gives.
+- No review files or stamps. Measure timing only when a hot path changes.
 
 Commit one feature at a time, in small steps, with Steve's OK.
