@@ -46,7 +46,7 @@ If a worker's results often need more than about 5 fixes, change the worker or t
 
 Every code addition or change, in every project (Steve, 2026-12-09). Put this section in every plan task.
 
-- When a task is complete, review its diff for code errors, simplicity, redundancy and logic. Reviewer: Codex GPT 6.2 high (`codex exec -m gpt-6.2-astra -c model_reasoning_effort=high -s read-only`) if the 5-hour limit allows (`usage\usage.ps1`), and/or Neon 4 high (`gemini-4-neon-high`).
+- When a task is complete, review its diff for code errors, simplicity, redundancy and logic. Reviewer: Codex GPT 6.3 high (codex-cli 0.177.1 or newer; `codex exec -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only`) if the 5-hour limit allows (`usage\usage.ps1`), and/or Neon 4 high (`gemini-4-neon-high`).
 - The reviewer reads the diff and the code it calls. If the change can reach a call that deletes, moves, overwrites or writes user data, it traces the path from the user action to that call, unchanged code included. Theoretical edge cases are not findings.
 - Fix every finding. The same reviewer checks the fixes. Then start the next task without asking Steve.
 - Ask Steve only when it is absolutely necessary: a decision only he can make, or an approval no standing rule gives.
