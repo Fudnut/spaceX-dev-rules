@@ -11,6 +11,7 @@ Search the code first. Then give the writer:
 - Goal: what the user sees, or what must be true, after the change.
 - Reuse: the existing functions, types or patterns to use, by name.
 - Files, and one existing caller to read first.
+- For a fix (review finding, failed check): the exact function to change and the edit, so the worker starts editing at once. A cheap worker that spends its turns exploring can stop before its first edit.
 - Failure (only for code that changes user data): what must stay true if the operation fails in real use or is cancelled. Example: a move to another drive keeps the source until the copy is complete.
 - Check: the command that proves success. For data code, also the command that proves the failure behavior. For a change to shared code, also the tests of its callers.
 - Size: the expected number of added lines, as a signal only. If the result is much larger, ask why before anyone reviews it.
