@@ -53,3 +53,7 @@ Every code addition or change, in every project (Steve, 2026-12-09). Put this se
 - No review files or stamps. Measure timing only when a hot path changes.
 
 Commit one feature at a time, in small steps, with Steve's OK.
+
+## Tools
+
+- agent-desktop must work in every session (Steve, 2026-12-12). If `desktop_status` shows `state_root_privacy` PERM_DENIED, read `icacls "%USERPROFILE%\.agent-desktop"`. The usual cause is an entry for `<PC>\CodexSandboxUsers`, which Codex's Windows sandbox adds. Ask Steve once, then run `icacls "%USERPROFILE%\.agent-desktop" /remove:g "<PC>\CodexSandboxUsers"` and check `desktop_status` again.
